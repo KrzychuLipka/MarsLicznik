@@ -233,17 +233,10 @@ titleEl.textContent = "NASA SPICE — orbit tracker";
 titleEl.style.fontSize = "16px";
 titleEl.style.color = "#b9d9ff";
 
-const dateEl = document.createElement("div");
-
 const dateSlider = document.createElement("input");
 dateSlider.type = "date";
 dateSlider.value = simulationStartDate;
 dateSlider.style.marginBottom = "16px";
-
-const indexEl = document.createElement("div");
-const timeEl = document.createElement("div");
-const distanceEl = document.createElement("div");
-const paramsEl = document.createElement("div");
 
 const speedEl = document.createElement("div");
 speedEl.textContent = "";
@@ -394,8 +387,6 @@ legend.appendChild(
     createLegendItem("#ffcc33", "Słońce")
 );
 
-const controlsPanel = document.createElement("div");
-
 function getSimulationDate(simulationIndex) {
     const hoursFromStart = simulationIndex * STEP_HOURS;
     const secondsFromStart = hoursFromStart * 3600;
@@ -480,9 +471,6 @@ function createOrbitLines() {
                     p.z * SCALE
                 )
             );
-
-    const marsPoints = makePoints(marsTrack);
-    const earthPoints = makePoints(earthTrack);
 
     if (earthOrbitLine) {
         scene.remove(earthOrbitLine);
