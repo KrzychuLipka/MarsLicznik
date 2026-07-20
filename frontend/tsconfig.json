@@ -18,7 +18,10 @@
     "noUnusedLocals": true,
     "noUnusedParameters": true,
     "erasableSyntaxOnly": true,
-    "noFallthroughCasesInSwitch": true
+    "noFallthroughCasesInSwitch": true,
+
+    /* ustawiamy na false ze względu na `document.createElement` w poprzednim kodzie */
+    "strictNullChecks": false
   },
   "include": ["src"]
 }

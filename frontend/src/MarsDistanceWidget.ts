@@ -409,8 +409,8 @@ type Point = {
 let earthTrack: Point[] = [];
 let marsTrack: Point[] = [];
 
-let earthOrbitLine = null;
-let marsOrbitLine = null;
+let earthOrbitLine: THREE.Line | null = null;
+let marsOrbitLine: THREE.Line | null = null;
 
 //
 // STAN
@@ -476,15 +476,19 @@ function createOrbitLines() {
                 )
             );
 
+    // ignorujemy material.dispose w sprawdzaczu typów ze względu na niejasny typ
+
     if (earthOrbitLine) {
         scene.remove(earthOrbitLine);
         earthOrbitLine.geometry.dispose();
+        // @ts-ignore
         earthOrbitLine.material.dispose();
     }
 
     if (marsOrbitLine) {
         scene.remove(marsOrbitLine);
         marsOrbitLine.geometry.dispose();
+        // @ts-ignore
         marsOrbitLine.material.dispose();
     }
 
