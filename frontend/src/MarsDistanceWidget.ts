@@ -1,5 +1,6 @@
 import * as THREE from 'three';
 
+const BACKEND_URL = import.meta.env.VITE_BACKEND_URL as string;
 
 //
 // PARAMETRY
@@ -442,7 +443,7 @@ async function loadTrajectory(startDate = simulationStartDate) {
 
     try {
         const response = await fetch(
-            `https://marsdistance.cenagis.edu.pl/trajectory?start_date=${startDate}`//http://localhost:5000
+            `${BACKEND_URL}/trajectory?start_date=${startDate}`//http://localhost:5000
         );
 
         const data = await response.json();
