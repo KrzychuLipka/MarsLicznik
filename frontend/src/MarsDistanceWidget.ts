@@ -247,16 +247,16 @@ speedSlider.min = "1";   // 1 dzień / sek
 speedSlider.max = "10";  // 10 dni / sek
 speedSlider.step = "1";
 
-function setSimulationSpeed(v) {
+function setSimulationSpeed(v: number) {
     v = Math.min(Math.max(v, 1), 10);
     SIMULATION_SPEED = v;
-    speedSlider.value = v;
+    speedSlider.value = v.toString();
     speedEl.textContent = `Tempo symulacji: ${formatSpeed(SIMULATION_SPEED)}`;
 }
 
 setSimulationSpeed(1);
 
-function makeField(label) {
+function makeField(label: string) {
     const wrapper = document.createElement("div");
 
     const caption = document.createElement("div");
@@ -347,7 +347,7 @@ legend.style.zIndex = "100";
 
 container.appendChild(legend);
 
-function createLegendItem(color, label) {
+function createLegendItem(color: string, label: string) {
 
     const item = document.createElement("div");
 
@@ -387,7 +387,7 @@ legend.appendChild(
     createLegendItem("#ffcc33", "Słońce")
 );
 
-function getSimulationDate(simulationIndex) {
+function getSimulationDate(simulationIndex: number) {
     const hoursFromStart = simulationIndex * STEP_HOURS;
     const secondsFromStart = hoursFromStart * 3600;
 
@@ -400,8 +400,14 @@ function getSimulationDate(simulationIndex) {
 // TRAJEKTORIE
 //
 
-let earthTrack = [];
-let marsTrack = [];
+type Point = {
+    x: number;
+    y: number;
+    z: number;
+}
+
+let earthTrack: Point[] = [];
+let marsTrack: Point[] = [];
 
 let earthOrbitLine = null;
 let marsOrbitLine = null;
@@ -413,7 +419,7 @@ let marsOrbitLine = null;
 let simulationIndex = 0;
 let lastTime = performance.now();
 
-function lerp(a, b, t) {
+function lerp(a: number, b: number, t: number) {
     return a + (b - a) * t;
 }
 
@@ -433,9 +439,7 @@ async function loadTrajectory(startDate = simulationStartDate) {
     const requestId = ++trajectoryRequestId;
 
     try {
-        const response = await fetch(
-            `${BACKEND_URL}/trajectory?start_date=${startDate}`//http://localhost:5000
-        );
+        const response = await fetch(`${BACKEND_URL}/trajectory?start_date=${startDate}`);
 
         const data = await response.json();
 
@@ -461,7 +465,7 @@ async function loadTrajectory(startDate = simulationStartDate) {
 //
 
 function createOrbitLines() {
-    const makePoints = (track) =>
+    const makePoints = (track: Point[]) =>
         track
             .filter((_, i) => i % ORBIT_STRIDE === 0)
             .map(p =>
@@ -648,7 +652,7 @@ dateSlider.addEventListener(
     }
 );
 
-function formatSpeed(v) {
+function formatSpeed(v: number) {
     if (v >= 1) {
         const days = Math.round(v);
 
