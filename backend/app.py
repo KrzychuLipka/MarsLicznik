@@ -205,7 +205,7 @@ def trajectory(
 
     try:
         et_start = spice.str2et(f"{start_date}T00:00:00")
-    except Exception: 
+    except Exception:
         raise HTTPException(status_code=400, detail="invalid start_date")
 
     earth_positions = []
@@ -253,18 +253,3 @@ def trajectory(
         "earth": earth_positions,
         "mars": mars_positions,
     }
-
-
-# =========================================================
-# MAIN
-# =========================================================
-
-if __name__ == "__main__":
-
-    print("===================================")
-    print("NASA SPICE ORBITAL API")
-    print("===================================")
-
-    load_kernels()
-
-    app.run(host="0.0.0.0", port=PORT_NUMBER, debug=True)
